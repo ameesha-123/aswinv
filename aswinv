@@ -1,0 +1,51 @@
+# ----------------------------------------------
+#  Sample Jupyter Notebook - Data Analysis Demo
+# ----------------------------------------------
+
+# Import required libraries
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# ----------------------------------------------
+# 1️⃣ Load or create a dataset
+# ----------------------------------------------
+# Here we create a small DataFrame manually
+data = {
+    "Year": [2020, 2021, 2022, 2023, 2024],
+    "Revenue": [500, 650, 800, 900, 1000],
+    "Profit": [50, 80, 100, 120, 150]
+}
+
+df = pd.DataFrame(data)
+
+# Display the dataset
+print("📊 Sample Data:")
+print(df)
+
+# ----------------------------------------------
+# 2️⃣ Basic data exploration
+# ----------------------------------------------
+print("\nDataset Info:")
+print(df.info())
+
+print("\nSummary Statistics:")
+print(df.describe())
+
+# ----------------------------------------------
+# 3️⃣ Plot the data
+# ----------------------------------------------
+plt.figure(figsize=(8,5))
+plt.plot(df["Year"], df["Revenue"], marker='o', label="Revenue")
+plt.plot(df["Year"], df["Profit"], marker='s', label="Profit")
+plt.title("Company Performance Over Time")
+plt.xlabel("Year")
+plt.ylabel("Value (in millions)")
+plt.legend()
+plt.grid(True)
+plt.show()
+
+# ----------------------------------------------
+# 4️⃣ Save your results
+# ----------------------------------------------
+df.to_csv("sample_data.csv", index=False)
+print("\n✅ Data saved to 'sample_data.csv'")
